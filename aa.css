@@ -1,0 +1,72 @@
+body {
+    /*background: rgba(233, 222, 222, 0.942); Transparent White 
+    backdrop-filter: blur(10px);*/
+    display: flex;
+    padding: 60px;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 30px;
+    font-family:'Times New Roman', Times, serif;
+    background-image: url(Signup_image.jpg);
+    background-blend-mode:normal;
+    background-size: 120%;
+}
+.container {
+    background: linear-gradient(to right, #f1efef, #ffcfaa); /* Warm Gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    padding: 20px;
+    overflow: hidden;
+}
+.form-container {
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+.form-box {
+    width: 50%;
+    padding: 20px;
+    h2{
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+        font-size: 30px;
+    }
+}
+.image-container {
+    width: 50%;
+    display: flex;
+    gap:3px;
+    justify-content: center;
+    align-items: center;
+}
+.image-container img {
+    width: 100%;
+    height: 55%;
+    border-radius: 10%;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #111111;
+    border-radius: 5px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: purple;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    padding: 10px;
+    margin: 10px 0;
+    background-color: rgb(203, 37, 186);
+}
