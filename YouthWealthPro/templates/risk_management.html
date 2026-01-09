@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+
+{% block title %}Risk Management - Youth Wealth Advisory{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="page-header">Risk Management Guide</h2>
+    
+    <!-- Risk Management Overview Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5 class="card-title">Personalized Risk Management Strategy</h5>
+                    <p class="card-text">Protecting your investments is just as important as growing them. Based on your {{ session.financial_profile.risk_appetite|lower }} risk appetite and {{ session.financial_profile.time_horizon|lower }}-term horizon, we've developed these customized risk management recommendations.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        <strong>Why Risk Management Matters:</strong> Even the best investment strategy needs protection against market volatility, unexpected events, and emotional decision-making.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1648275913341-7973ae7bc9b3" alt="Risk management" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Management Tips -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-dark bg-opacity-25">
+                    <h5 class="mb-0">Essential Risk Management Tips</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">For All Investors</h6>
+                    <div class="list-group mb-4">
+                        {% for tip in risk_tips.common_tips %}
+                        <div class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            {{ tip }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <h6 class="mb-3">For Your {{ session.financial_profile.risk_appetite }} Risk Profile</h6>
+                    <div class="list-group">
+                        {% for tip in risk_tips.profile_specific_tips %}
+                        <div class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-primary me-2"></i>
+                            {{ tip }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-dark bg-opacity-25">
+                    <h5 class="mb-0">Time Horizon Considerations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-hourglass-half text-primary me-2 fa-2x"></i>
+                        <h6 class="mb-0">{{ session.financial_profile.time_horizon }}-Term Investment Horizon</h6>
+                    </div>
+                    
+                    <p class="card-text">Your time horizon affects how you should approach risk management:</p>
+                    
+                    <div class="list-group">
+                        {% for tip in risk_tips.time_horizon_tips %}
+                        <div class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-info me-2"></i>
+                            {{ tip }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="alert alert-secondary mt-4">
+                        <div class="d-flex">
+                            <i class="fas fa-lightbulb me-2 mt-1"></i>
+                            <div>
+                                <strong>Pro Tip:</strong>
+                                {% if session.financial_profile.time_horizon == 'Short' %}
+                                With a short-term horizon, focus on capital preservation and liquidity. Be more conservative with your allocations.
+                                {% elif session.financial_profile.time_horizon == 'Medium' %}
+                                A medium-term horizon allows for some volatility. Use market dips as buying opportunities if your fundamentals remain strong.
+                                {% else %}
+                                Long-term investors have time on their side. Stay invested through market cycles and avoid overreacting to short-term volatility.
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Warning Signals Section -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Warning Signals to Watch For</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">For investors with a {{ session.financial_profile.risk_appetite|lower }} risk profile, these are the key warning signs that may indicate it's time to reassess your investments:</p>
+            
+            <div class="row mt-4">
+                {% for signal in risk_tips.warning_signals %}
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <span class="badge rounded-pill bg-danger p-2">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </span>
+                        </div>
+                        <div class="ms-3">
+                            <p class="mb-0">{{ signal }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="alert alert-warning mt-3">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Remember:</strong> These signals don't always mean you should sell. They indicate when you should review your investment thesis and determine if it still holds true.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Mitigation Strategies -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Risk Mitigation Strategies</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-pie fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Diversification</h5>
+                            <p class="card-text">Spread your investments across different asset classes, sectors, and geographies to reduce exposure to any single risk.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.risk_appetite == 'Low' %}
+                                    Diversify broadly across at least 10-15 stocks in different sectors, with 40-50% in fixed income instruments.
+                                    {% elif session.financial_profile.risk_appetite == 'Medium' %}
+                                    Diversify across 8-12 stocks in your preferred sectors, with 20-30% in fixed income for stability.
+                                    {% else %}
+                                    Even with high risk tolerance, maintain diversification across 5-8 high-conviction positions in different growth sectors.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-hand-holding-usd fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Position Sizing</h5>
+                            <p class="card-text">Control how much capital you allocate to each investment based on its risk level and your confidence.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.risk_appetite == 'Low' %}
+                                    Limit individual stock positions to 3-5% of your portfolio for higher-risk stocks and up to 8% for blue-chip companies.
+                                    {% elif session.financial_profile.risk_appetite == 'Medium' %}
+                                    Cap individual positions at 8-10% of your portfolio, with larger allocations to your highest-conviction ideas.
+                                    {% else %}
+                                    Consider allocating up to 15% to high-conviction positions, but never exceed 20% in a single stock regardless of confidence.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-door-open fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Exit Strategy</h5>
+                            <p class="card-text">Predetermine when you'll sell an investment, whether to limit losses or lock in profits.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.risk_appetite == 'Low' %}
+                                    Set conservative stop-loss orders at 5-8% below purchase price and consider taking profits after 15-20% gains.
+                                    {% elif session.financial_profile.risk_appetite == 'Medium' %}
+                                    Set stop-loss orders at 10-15% below purchase price and consider partial profit-taking after 25-30% gains.
+                                    {% else %}
+                                    Allow for more volatility with stop-loss orders at 15-20% below purchase price and consider scaling out of positions after 40%+ gains.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-calendar-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Dollar-Cost Averaging</h5>
+                            <p class="card-text">Invest fixed amounts at regular intervals to reduce the impact of volatility and market timing risk.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.budget == '₹10k' %}
+                                    Invest ₹2,500 monthly across your selected stocks to build positions gradually.
+                                    {% elif session.financial_profile.budget == '₹50k' %}
+                                    Invest ₹10,000 monthly, allocating more to high-conviction positions while maintaining diversification.
+                                    {% else %}
+                                    Invest ₹25,000 monthly, with the flexibility to increase allocation during market corrections.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-balance-scale fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Rebalancing</h5>
+                            <p class="card-text">Periodically adjust your portfolio back to target allocations to maintain your desired risk level.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.time_horizon == 'Short' %}
+                                    Rebalance monthly to maintain strict alignment with your target allocations.
+                                    {% elif session.financial_profile.time_horizon == 'Medium' %}
+                                    Rebalance quarterly, allowing some drift (±5%) before adjusting positions.
+                                    {% else %}
+                                    Rebalance semi-annually, focusing on maintaining sector allocations rather than individual positions.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body text-center">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Emotional Discipline</h5>
+                            <p class="card-text">Develop strategies to manage emotions and avoid common behavioral investing mistakes.</p>
+                            
+                            <div class="mt-3">
+                                <strong>Recommended for you:</strong>
+                                <p class="mb-0 small">
+                                    {% if session.financial_profile.risk_appetite == 'Low' %}
+                                    Maintain an investment journal to document your decisions and reasons, helping prevent panic selling during volatility.
+                                    {% elif session.financial_profile.risk_appetite == 'Medium' %}
+                                    Implement a "cooling-off period" of 24-48 hours before making any significant investment decisions during market turbulence.
+                                    {% else %}
+                                    Set automatic buy orders for strategic stocks at predetermined lower price levels to capitalize on volatility objectively.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Management Checklist -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Your Risk Management Checklist</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Use this checklist to ensure you're implementing a comprehensive risk management strategy:</p>
+            
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check1">
+                        <label class="form-check-label" for="check1">
+                            Set appropriate position sizes for each investment
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check2">
+                        <label class="form-check-label" for="check2">
+                            Diversify across multiple sectors
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check3">
+                        <label class="form-check-label" for="check3">
+                            Implement stop-loss strategies for each position
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check4">
+                        <label class="form-check-label" for="check4">
+                            Establish profit-taking guidelines
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check5">
+                        <label class="form-check-label" for="check5">
+                            Create an emergency fund separate from investments
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check6">
+                        <label class="form-check-label" for="check6">
+                            Schedule regular portfolio reviews
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check7">
+                        <label class="form-check-label" for="check7">
+                            Document investment theses for each position
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check8">
+                        <label class="form-check-label" for="check8">
+                            Plan how to respond to market corrections
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check9">
+                        <label class="form-check-label" for="check9">
+                            Create a rebalancing schedule
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="check10">
+                        <label class="form-check-label" for="check10">
+                            Monitor warning signals specific to your holdings
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-3">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Pro Tip:</strong> Review this checklist quarterly to ensure your risk management strategy remains aligned with your changing circumstances and market conditions.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Resources -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Related Learning Resources</h5>
+        </div>
+        <div class="card-body">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-book-open text-primary me-2"></i>
+                                Understanding Risk-Reward Ratio
+                            </h6>
+                            <p class="card-text small">Learn how to evaluate investments based on their potential risk and reward.</p>
+                            <a href="{{ url_for('learning') }}" class="btn btn-sm btn-outline-primary mt-2">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-video text-primary me-2"></i>
+                                Stop-Loss Strategies Explained
+                            </h6>
+                            <p class="card-text small">Video tutorial on different types of stop-loss orders and when to use them.</p>
+                            <a href="{{ url_for('learning') }}" class="btn btn-sm btn-outline-primary mt-2">Watch Video</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-puzzle-piece text-primary me-2"></i>
+                                Risk Management Quiz
+                            </h6>
+                            <p class="card-text small">Test your knowledge of risk management principles and strategies.</p>
+                            <a href="{{ url_for('learning') }}" class="btn btn-sm btn-outline-primary mt-2">Take Quiz</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Local storage to save checklist state
+    const checkboxes = document.querySelectorAll('.form-check-input');
+    
+    // Load saved state
+    checkboxes.forEach((checkbox, index) => {
+        const saved = localStorage.getItem(`risk_check_${index}`);
+        if (saved === 'true') {
+            checkbox.checked = true;
+        }
+        
+        // Save state on change
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(`risk_check_${index}`, this.checked);
+        });
+    });
+});
+</script>
+{% endblock %}

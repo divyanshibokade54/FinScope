@@ -1,0 +1,182 @@
+/* Youth Wealth Advisory Styles */
+
+body {
+    background-color: #414a5c;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #4ecdc4;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #ccc;
+    margin-top: 0;
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+}
+
+.input-panel {
+    flex: 1;
+    background-color: #2c3347;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.results-panel {
+    flex: 1;
+    background-color: #2c3347;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.panel-title svg {
+    margin-right: 10px;
+    fill: #4ecdc4;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #444;
+    background-color: #1c2030;
+    color: white;
+    border-radius: 4px;
+}
+
+.btn-analyze {
+    width: 100%;
+    padding: 12px;
+    background-color: #4ecdc4;
+    color: #1c2030;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-analyze:hover {
+    background-color: #3dbdb3;
+}
+
+.chart-container {
+    margin-top: 20px;
+    height: 250px;
+}
+
+.results-box {
+    background-color: #1c2030;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.results-box h4 {
+    color: #4ecdc4;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.stock-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #444;
+}
+
+.stock-item:last-child {
+    border-bottom: none;
+}
+
+.projection-highlight {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4ecdc4;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.input-prefix {
+    position: relative;
+}
+
+.input-prefix input {
+    padding-left: 25px;
+}
+
+.input-prefix::before {
+    content: '₹';
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    color: #aaa;
+}
+
+.percentage-suffix {
+    position: relative;
+}
+
+.percentage-suffix input {
+    padding-right: 25px;
+}
+
+.percentage-suffix::after {
+    content: '%';
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #aaa;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #ccc;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+    }
+}

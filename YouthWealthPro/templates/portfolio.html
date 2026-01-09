@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio Strategy - Youth Wealth Advisory{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="page-header">Your Portfolio Strategy Guide</h2>
+    
+    <!-- Portfolio Overview Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <h5 class="card-title">Personalized Portfolio Strategy</h5>
+                    <p class="card-text">Based on your financial profile and preferences, we've developed a portfolio strategy to help you achieve your investment goals.</p>
+                    
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-wallet text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted d-block">Investment Amount</small>
+                                    <strong>₹{{ portfolio_strategy.investment_amount|default(10000)|int }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-chart-line text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted d-block">Risk Level</small>
+                                    <strong>{{ session.financial_profile.risk_appetite }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-hourglass-half text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted d-block">Time Horizon</small>
+                                    <strong>{{ session.financial_profile.time_horizon }}-term</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-percentage text-primary me-2"></i>
+                                <div>
+                                    <small class="text-muted d-block">Expected Returns</small>
+                                    <strong>{{ portfolio_strategy.timeline.expected_returns }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <img src="https://images.unsplash.com/photo-1554260570-e9689a3418b8" alt="Portfolio management" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Asset Allocation Section -->
+    <div class="row mb-4">
+        <div class="col-lg-7">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-dark bg-opacity-25">
+                    <h5 class="mb-0">Recommended Asset Allocation</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">For a {{ session.financial_profile.risk_appetite|lower }} risk profile with a {{ session.financial_profile.time_horizon|lower }}-term investment horizon, we recommend the following asset allocation:</p>
+                    
+                    <div id="asset-allocation-chart-container" style="height: 300px;">
+                        <canvas id="asset-allocation-chart"></canvas>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>Allocation Breakdown</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Asset Class</th>
+                                        <th>Allocation</th>
+                                        <th>Amount (₹)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for asset, allocation in portfolio_strategy.asset_allocation.items() %}
+                                    <tr>
+                                        <td>{{ asset }}</td>
+                                        <td>{{ allocation }}%</td>
+                                        <td>₹{{ (portfolio_strategy.investment_amount * allocation / 100)|int|default(0) }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-5">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-dark bg-opacity-25">
+                    <h5 class="mb-0">Investment Timeline</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>{{ session.financial_profile.time_horizon }}-term investment strategy ({{ portfolio_strategy.timeline.expected_returns }} returns)</strong>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Portfolio Management Schedule</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item bg-transparent d-flex align-items-center">
+                                <i class="fas fa-sync-alt text-primary me-2"></i>
+                                <div>
+                                    <strong>Review Frequency:</strong>
+                                    <span class="ms-2">{{ portfolio_strategy.timeline.review_frequency }}</span>
+                                </div>
+                            </li>
+                            <li class="list-group-item bg-transparent d-flex align-items-center">
+                                <i class="fas fa-balance-scale text-primary me-2"></i>
+                                <div>
+                                    <strong>Rebalancing:</strong>
+                                    <span class="ms-2">{{ portfolio_strategy.timeline.rebalancing }}</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6>Investment Milestones</h6>
+                        <div class="timeline">
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="timeline-marker">
+                                        <span class="badge rounded-pill bg-primary">1</span>
+                                    </div>
+                                    <div class="timeline-content ms-3">
+                                        <h6 class="mb-1">Initial Investment</h6>
+                                        <p class="small text-muted mb-0">Follow the recommended asset allocation to create a balanced portfolio.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="timeline-marker">
+                                        <span class="badge rounded-pill bg-primary">2</span>
+                                    </div>
+                                    <div class="timeline-content ms-3">
+                                        <h6 class="mb-1">First Review</h6>
+                                        <p class="small text-muted mb-0">Assess performance and make minor adjustments if needed.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="timeline-marker">
+                                        <span class="badge rounded-pill bg-primary">3</span>
+                                    </div>
+                                    <div class="timeline-content ms-3">
+                                        <h6 class="mb-1">Portfolio Rebalancing</h6>
+                                        <p class="small text-muted mb-0">Adjust portfolio to maintain target allocation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="d-flex">
+                                    <div class="timeline-marker">
+                                        <span class="badge rounded-pill bg-primary">4</span>
+                                    </div>
+                                    <div class="timeline-content ms-3">
+                                        <h6 class="mb-1">Target Milestone</h6>
+                                        <p class="small text-muted mb-0">Evaluate progress toward your investment goals.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Portfolio Strategy Tips -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Strategic Investment Tips</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h6 class="mb-3">Tailored Recommendations for Your Profile</h6>
+                    <div class="list-group">
+                        {% for tip in portfolio_strategy.strategy_tips %}
+                        <div class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            {{ tip }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-dark bg-opacity-10 h-100">
+                        <div class="card-body">
+                            <h6 class="card-title">Why This Strategy Works</h6>
+                            <p class="card-text small">This portfolio strategy is designed to align with your:</p>
+                            <ul class="small">
+                                <li>Risk tolerance level ({{ session.financial_profile.risk_appetite }})</li>
+                                <li>Investment time horizon ({{ session.financial_profile.time_horizon }})</li>
+                                <li>Budget constraints ({{ session.financial_profile.budget }})</li>
+                                <li>Sector preferences</li>
+                            </ul>
+                            <p class="card-text small">The recommended asset allocation provides a balance between growth potential and risk management appropriate for your profile.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sector Focus Strategy -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">Sector Focus Strategy</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Based on your sector preferences, here's how to approach investing in each selected sector:</p>
+            
+            <div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+                {% for sector in session.preferences.sector_focus %}
+                <div class="col">
+                    <div class="card h-100 border-0 bg-dark bg-opacity-10">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                {% if sector == 'Tech' %}
+                                <i class="fas fa-microchip text-primary me-2"></i> Technology
+                                {% elif sector == 'Pharma' %}
+                                <i class="fas fa-pills text-primary me-2"></i> Pharmaceuticals
+                                {% elif sector == 'Energy' %}
+                                <i class="fas fa-bolt text-primary me-2"></i> Energy
+                                {% elif sector == 'Finance' %}
+                                <i class="fas fa-landmark text-primary me-2"></i> Finance
+                                {% elif sector == 'Consumer' %}
+                                <i class="fas fa-shopping-cart text-primary me-2"></i> Consumer Goods
+                                {% elif sector == 'Industrial' %}
+                                <i class="fas fa-industry text-primary me-2"></i> Industrial
+                                {% elif sector == 'Telecom' %}
+                                <i class="fas fa-broadcast-tower text-primary me-2"></i> Telecom
+                                {% elif sector == 'Utilities' %}
+                                <i class="fas fa-plug text-primary me-2"></i> Utilities
+                                {% else %}
+                                <i class="fas fa-chart-pie text-primary me-2"></i> {{ sector }}
+                                {% endif %}
+                            </h6>
+                            
+                            <ul class="list-unstyled mt-3">
+                                {% if sector == 'Tech' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on established tech companies with solid revenue growth</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider cloud computing and AI-focused companies</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Allocate 5-10% to emerging tech with high growth potential</li>
+                                {% elif sector == 'Pharma' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Balance between established pharma and biotech companies</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Look for companies with strong drug pipelines</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider healthcare equipment manufacturers</li>
+                                {% elif sector == 'Energy' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Include both traditional energy and renewable energy</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on companies with strong ESG commitments</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider energy infrastructure investments</li>
+                                {% elif sector == 'Finance' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Prioritize banks with strong retail and digital presence</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Include fintech companies for growth exposure</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider insurance companies for stability</li>
+                                {% elif sector == 'Consumer' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on companies with strong brand value</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Include both staples and discretionary companies</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Look for companies with e-commerce presence</li>
+                                {% elif sector == 'Industrial' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on automation and digitalization leaders</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Include companies with infrastructure exposure</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider aerospace and defense for stability</li>
+                                {% elif sector == 'Telecom' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Prioritize companies with strong 5G infrastructure</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Include telecom equipment manufacturers</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider media companies with digital transformation</li>
+                                {% elif sector == 'Utilities' %}
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on utilities embracing renewable energy</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Consider water utilities for stability</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Look for companies with smart grid investments</li>
+                                {% else %}
+                                <li><i class="fas fa-angle-right me-2"></i> Diversify across market leaders in this sector</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Focus on companies with strong fundamentals</li>
+                                <li><i class="fas fa-angle-right me-2"></i> Balance between value and growth stocks</li>
+                                {% endif %}
+                            </ul>
+                            
+                            <div class="mt-3">
+                                <small class="text-muted">Suggested allocation: 
+                                    {% if sector == session.preferences.sector_focus[0] %}
+                                    25-30%
+                                    {% elif sector == session.preferences.sector_focus[1] %}
+                                    20-25%
+                                    {% else %}
+                                    15-20%
+                                    {% endif %}
+                                    of your stock portfolio
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if session.preferences.sector_focus|length == 0 %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                You haven't selected any specific sectors. We recommend diversifying across multiple sectors to reduce risk.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="text-center mb-5">
+        <div class="card bg-dark bg-opacity-25 shadow-sm p-4">
+            <h5>Ready to Implement Your Portfolio Strategy?</h5>
+            <p class="mb-4">Take the next step in your investment journey by reviewing your stock recommendations.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a href="{{ url_for('recommendations') }}" class="btn btn-primary">View Stock Recommendations</a>
+                <a href="{{ url_for('learning') }}" class="btn btn-outline-primary">Continue Learning</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Create asset allocation chart
+    const assetAllocationCtx = document.getElementById('asset-allocation-chart').getContext('2d');
+    const assetAllocation = {{ portfolio_strategy.asset_allocation|tojson }};
+    
+    createAssetAllocationChart('asset-allocation-chart', assetAllocation);
+});
+</script>
+{% endblock %}

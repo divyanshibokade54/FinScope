@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Wealth Advisory</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .container-fluid {
+            padding: 20px;
+        }
+        .form-section {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .results-section {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .card {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-bottom: 20px;
+        }
+        .recommendation-card {
+            border-left: 4px solid var(--bs-info);
+        }
+        .performance-positive {
+            color: #4caf50;
+        }
+        .performance-negative {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
+                <h1>Youth Wealth Advisory</h1>
+                <p class="lead">Get personalized investment recommendations based on your financial profile</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Input Form Column -->
+            <div class="col-md-6">
+                <div class="card form-section bg-dark">
+                    <div class="card-body">
+                        <h3 class="card-title">Your Financial Profile</h3>
+                        <form method="POST" action="/">
+                            <!-- Financial Profile Section -->
+                            <div class="mb-4">
+                                <h5>Investment Budget</h5>
+                                <div class="mb-3">
+                                    <label for="budget" class="form-label">How much can you invest?</label>
+                                    <select class="form-select" id="budget" name="budget" required>
+                                        <option value="₹10k">₹10,000</option>
+                                        <option value="₹50k">₹50,000</option>
+                                        <option value="₹1L+">₹1,00,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="risk_appetite" class="form-label">Risk Appetite</label>
+                                    <select class="form-select" id="risk_appetite" name="risk_appetite" required>
+                                        <option value="Low">Low - Safety First</option>
+                                        <option value="Medium" selected>Medium - Balanced Approach</option>
+                                        <option value="High">High - Growth Focused</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="time_horizon" class="form-label">Investment Timeline</label>
+                                    <select class="form-select" id="time_horizon" name="time_horizon" required>
+                                        <option value="Short">Short-term (Less than 1 year)</option>
+                                        <option value="Medium" selected>Medium-term (1-3 years)</option>
+                                        <option value="Long">Long-term (3+ years)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Stock Preferences Section -->
+                            <div class="mb-4">
+                                <h5>Stock Preferences</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">What type of stocks are you interested in?</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="stock_type" value="Large Cap" id="stock_type_large" checked>
+                                        <label class="form-check-label" for="stock_type_large">Large Cap (Lower risk, established companies)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="stock_type" value="Mid Cap" id="stock_type_mid">
+                                        <label class="form-check-label" for="stock_type_mid">Mid Cap (Moderate growth potential)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="stock_type" value="Small Cap" id="stock_type_small">
+                                        <label class="form-check-label" for="stock_type_small">Small Cap (Higher risk, higher growth potential)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="stock_type" value="Dividend" id="stock_type_dividend">
+                                        <label class="form-check-label" for="stock_type_dividend">Dividend Stocks (Regular income)</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Sector Preferences</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sector_focus" value="tech" id="sector_tech" checked>
+                                        <label class="form-check-label" for="sector_tech">Technology</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sector_focus" value="finance" id="sector_finance">
+                                        <label class="form-check-label" for="sector_finance">Financial Services</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sector_focus" value="pharma" id="sector_pharma">
+                                        <label class="form-check-label" for="sector_pharma">Healthcare & Pharmaceuticals</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sector_focus" value="consumer" id="sector_consumer">
+                                        <label class="form-check-label" for="sector_consumer">Consumer Goods</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sector_focus" value="energy" id="sector_energy">
+                                        <label class="form-check-label" for="sector_energy">Energy & Utilities</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Market Awareness Section -->
+                            <div class="mb-4">
+                                <h5>Market Awareness</h5>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="sentiment_ai" name="sentiment_ai" checked>
+                                    <label class="form-check-label" for="sentiment_ai">Consider market sentiment</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="global_events" name="global_events" checked>
+                                    <label class="form-check-label" for="global_events">Factor in global economic events</label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Generate Recommendations</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Column -->
+            <div class="col-md-6">
+                {% if recommendation_results %}
+                <div class="card results-section bg-dark">
+                    <div class="card-body">
+                        <h3 class="card-title">Your Investment Recommendations</h3>
+                        
+                        <!-- Investment Strategy Card -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Investment Strategy</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Risk Level:</strong> {{ recommendation_results.risk_level }}</p>
+                                <p><strong>Recommended Approach:</strong> {{ recommendation_results.investment_strategy }}</p>
+                                
+                                <!-- Asset Allocation Chart -->
+                                <h6>Recommended Asset Allocation</h6>
+                                <div class="chart-container">
+                                    <canvas id="assetAllocationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recommended Stocks -->
+                        <h5>Recommended Stocks</h5>
+                        {% for stock in recommendation_results.stocks[:5] %}
+                        <div class="card recommendation-card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-0">{{ stock.symbol }} <small class="text-muted">{{ stock.name }}</small></h5>
+                                        <p class="mb-0">Current Price: ₹{{ "%.2f"|format(stock.current_price) }}</p>
+                                        <p class="mb-0">Allocation: {{ recommendation_results.budget_allocation.get(stock.symbol, '0%') }}</p>
+                                    </div>
+                                    <div>
+                                        {% if stock.performance > 0 %}
+                                        <span class="performance-positive">+{{ "%.2f"|format(stock.performance) }}%</span>
+                                        {% else %}
+                                        <span class="performance-negative">{{ "%.2f"|format(stock.performance) }}%</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <!-- Strategy Tips -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5>Strategy Tips</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    {% for tip in recommendation_results.portfolio_strategy.strategy_tips %}
+                                    <li class="list-group-item bg-transparent">{{ tip }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card results-section bg-dark">
+                    <div class="card-body text-center">
+                        <h4>Enter your financial profile</h4>
+                        <p>Complete the form to get personalized investment recommendations</p>
+                        <div class="text-center mt-4">
+                            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4b8.svg" alt="Investment" width="100">
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript for Charts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% if recommendation_results %}
+            // Asset Allocation Chart
+            const assetAllocationCtx = document.getElementById('assetAllocationChart').getContext('2d');
+            
+            const assetAllocation = {{ recommendation_results.portfolio_strategy.asset_allocation|tojson }};
+            const assetLabels = Object.keys(assetAllocation);
+            const assetValues = Object.values(assetAllocation);
+            
+            const assetAllocationChart = new Chart(assetAllocationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: assetLabels,
+                    datasets: [{
+                        data: assetValues,
+                        backgroundColor: [
+                            '#4CAF50', // Green
+                            '#2196F3', // Blue
+                            '#FFC107', // Amber
+                            '#9C27B0'  // Purple
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+            {% endif %}
+        });
+    </script>
+</body>
+</html>

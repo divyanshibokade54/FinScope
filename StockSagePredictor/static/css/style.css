@@ -1,0 +1,135 @@
+/* Custom styles for Retirement Planner */
+
+/* Body styles */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bs-dark-bg-subtle);
+    color: var(--bs-body-color);
+}
+
+/* Card and container styles */
+.card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-dark);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 2rem;
+}
+
+/* Form styles */
+.form-label {
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    border-radius: 0.375rem;
+}
+
+/* Loading indicator */
+.spinner-border {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+/* Result styles */
+.result-section {
+    margin-bottom: 2rem;
+}
+
+.result-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--bs-info);
+}
+
+/* Badge styling for stock recommendations */
+.badge.bg-info {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+}
+
+/* Stock history chart */
+#stockHistoryContainer {
+    margin-top: 1.5rem;
+}
+
+/* Error message */
+.alert-danger {
+    border-left: 4px solid #dc3545;
+}
+
+/* Make charts responsive */
+canvas {
+    max-width: 100%;
+}
+
+/* Highlight important information */
+.highlight {
+    color: var(--bs-info);
+    font-weight: 600;
+}
+
+/* Helper classes */
+.fw-medium {
+    font-weight: 500;
+}
+
+.text-small {
+    font-size: 0.875rem;
+}
+
+/* Form validation styles */
+.invalid-feedback {
+    font-size: 0.8rem;
+}
+
+.stock-validation-spinner {
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chart-container {
+        height: 250px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .result-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* Icon styles */
+.feature-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Info tooltip styles */
+.info-tooltip {
+    cursor: help;
+    color: var(--bs-info);
+    margin-left: 0.25rem;
+}

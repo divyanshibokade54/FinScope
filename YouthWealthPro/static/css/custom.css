@@ -1,0 +1,120 @@
+/* Custom styles for youth wealth advisory app */
+
+/* Custom card styles */
+.stock-card {
+    transition: transform 0.3s ease;
+    border-left: 4px solid var(--bs-primary);
+}
+
+.stock-card:hover {
+    transform: translateY(-5px);
+}
+
+.stock-card.positive {
+    border-left-color: var(--bs-success);
+}
+
+.stock-card.negative {
+    border-left-color: var(--bs-danger);
+}
+
+.stock-card.neutral {
+    border-left-color: var(--bs-info);
+}
+
+/* Financial profile form styling */
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+/* Learning content card styling */
+.learning-card {
+    transition: all 0.3s ease;
+    border-top: 3px solid transparent;
+}
+
+.learning-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.learning-card.article {
+    border-top-color: var(--bs-primary);
+}
+
+.learning-card.video {
+    border-top-color: var(--bs-info);
+}
+
+.learning-card.quiz {
+    border-top-color: var(--bs-warning);
+}
+
+/* Portfolio strategy styling */
+.allocation-chart-container {
+    height: 300px;
+    position: relative;
+}
+
+/* Risk indicator styling */
+.risk-indicator {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--bs-success), var(--bs-warning), var(--bs-danger));
+}
+
+.risk-indicator-marker {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--bs-light);
+    border: 2px solid var(--bs-dark);
+    position: absolute;
+    top: -3px;
+    transition: left 0.5s ease;
+}
+
+/* Sentiment analysis styling */
+.sentiment-chart-container {
+    height: 200px;
+}
+
+/* Custom header styling */
+.page-header {
+    border-bottom: 2px solid var(--bs-primary);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+/* Custom badge styling */
+.badge-stock-type {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-primary);
+    font-weight: 500;
+}
+
+.badge-sector {
+    background-color: rgba(var(--bs-info-rgb), 0.1);
+    color: var(--bs-info);
+    font-weight: 500;
+}
+
+/* Hero section styling */
+.hero-section {
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1639825988283-39e5408b75e8') center/cover no-repeat;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+/* Carousel custom styling */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}

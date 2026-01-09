@@ -1,0 +1,1 @@
+from simplified_app import app  # noqa: F401

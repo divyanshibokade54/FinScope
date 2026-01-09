@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Planner Using Stocks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Retirement & Stock Advisory Planner</h2>
+
+        <form id="retirementForm">
+            <label for="marketRegion">Stock Market Region:</label>
+            <select id="marketRegion" required>
+                <option value="">Select Region</option>
+                <option value="US">$ (US Market)</option>
+                <option value="INDIA">₹ (India Market)</option>
+            </select>
+
+            <label for="stockSymbol">Stock Market Symbol:</label>
+            <input type="text" id="stockSymbol" placeholder="Enter Stock Symbol" required>
+
+            <label for="age">Age (10-100):</label>
+            <input type="number" id="age" min="10" max="100" required>
+
+            <label for="savings">Current Savings:</label>
+            <input type="number" id="savings" placeholder="Enter Current Savings" required>
+
+            <label for="income">Annual Income:</label>
+            <input type="number" id="income" placeholder="Enter Annual Income" required>
+
+            <label for="savingRate">Saving Rate (%):</label>
+            <input type="number" id="savingRate" min="0" max="100" required>
+
+            <label for="retirementAge">Retirement Age:</label>
+            <input type="number" id="retirementAge" min="10" max="100" required>
+
+            <label for="riskTolerance">Risk Tolerance:</label>
+            <select id="riskTolerance" required>
+                <option value="">Select Risk Tolerance</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <button type="submit" id="predictButton" disabled>Predict</button>
+        </form>
+
+        <!--Results Section -->
+        <div id="results" class="hidden">
+            <h3>Results</h3>
+
+            <!-- A. Retirement Savings Projection -->
+            <div id="retirementProjection" class="result-section">
+                <h3>A. Retirement Savings Projection</h3>
+                <p><strong>Projected Savings at Retirement:</strong> <span id="projectedSavings"></span></p>
+                <p><strong>Estimated Monthly Income after Retirement:</strong> <span id="monthlyIncome"></span></p>
+            </div>
+
+            <!-- B. Stock Market Analysis -->
+            <div id="stockMarketAnalysis" class="result-section">
+                <h3>B. Stock Market Analysis</h3>
+                <p><strong>Current Price of <span id="stockSymbolResult"></span>:</strong> <span id="currentPrice"></span></p>
+                <p><strong>Predicted Price:</strong> <span id="predictedPrice"></span></p>
+                <p><strong>Investment Advice:</strong> <span id="investmentAdvice"></span></p>
+            </div>
+
+            <!-- C. Investment Strategy -->
+            <div id="investmentStrategy" class="result-section">
+                <h3>C. Investment Strategy</h3>
+                <p><strong>Recommended Portfolio:</strong> <span id="portfolio"></span></p>
+                <p><strong>Suggested Stock Picks:</strong> <span id="suggestedStocks"></span></p>
+            </div>
+
+            <!-- D. Visualization Graphs -->
+            <div id="charts" class="result-section">
+                <h3>Visualizations</h3>
+                <p><strong>Retirement Projection Graph:</strong></p>
+                <canvas id="projectionGraph"></canvas>
+                
+                <p><strong>Stock Analysis Graph:</strong></p>
+                <canvas id="stockGraph"></canvas>
+                
+                <p><strong>Investment Allocation Graph:</strong></p>
+                <canvas id="allocationGraph"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

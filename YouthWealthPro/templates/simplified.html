@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Wealth Advisory</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #414a5c;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #4ecdc4;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #ccc;
+            margin-top: 0;
+        }
+        
+        .content {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .input-panel {
+            flex: 1;
+            background-color: #2c3347;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-panel {
+            flex: 1;
+            background-color: #2c3347;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .panel-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .panel-title svg {
+            margin-right: 10px;
+            fill: #4ecdc4;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #1c2030;
+            color: white;
+            border-radius: 4px;
+        }
+        
+        .btn-analyze {
+            width: 100%;
+            padding: 12px;
+            background-color: #4ecdc4;
+            color: #1c2030;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn-analyze:hover {
+            background-color: #3dbdb3;
+        }
+        
+        .chart-container {
+            margin-top: 20px;
+            height: 250px;
+        }
+        
+        .results-box {
+            background-color: #1c2030;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .results-box h4 {
+            color: #4ecdc4;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #444;
+        }
+        
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+        
+        .projection-highlight {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4ecdc4;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .input-prefix {
+            position: relative;
+        }
+        
+        .input-prefix input {
+            padding-left: 25px;
+        }
+        
+        .input-prefix::before {
+            content: '₹';
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            color: #aaa;
+        }
+        
+        .percentage-suffix {
+            position: relative;
+        }
+        
+        .percentage-suffix input {
+            padding-right: 25px;
+        }
+        
+        .percentage-suffix::after {
+            content: '%';
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            color: #aaa;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #ccc;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Youth Wealth Advisory</h1>
+            <p>Plan your financial future with intelligent stock analysis and personalized investment advice</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-panel">
+                <div class="panel-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <h3>Investment Inputs</h3>
+                </div>
+                
+                <form method="POST" action="/">
+                    <div class="form-group">
+                        <label for="investment_amount">Investment Amount</label>
+                        <div class="input-prefix">
+                            <input type="text" id="investment_amount" name="investment_amount" class="form-control" placeholder="10,000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Current Age</label>
+                        <input type="number" id="age" name="age" class="form-control" placeholder="18" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="income">Monthly Income</label>
+                        <div class="input-prefix">
+                            <input type="text" id="income" name="income" class="form-control" placeholder="30,000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="investment_period">Investment Period (Years)</label>
+                        <input type="number" id="investment_period" name="investment_period" class="form-control" placeholder="5" required min="1" max="30">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="risk_level">Risk Tolerance</label>
+                        <select id="risk_level" name="risk_level" class="form-control" required>
+                            <option value="">Select Risk Level</option>
+                            <option value="low">Low - Safety First</option>
+                            <option value="medium">Medium - Balanced Approach</option>
+                            <option value="high">High - Growth Focused</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferred_sector">Preferred Sector</label>
+                        <select id="preferred_sector" name="preferred_sector" class="form-control" required>
+                            <option value="">Select Sector</option>
+                            <option value="technology">Technology</option>
+                            <option value="finance">Financial Services</option>
+                            <option value="consumer">Consumer Goods</option>
+                            <option value="pharma">Pharmaceuticals</option>
+                            <option value="energy">Energy</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-analyze">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        Analyze and Project
+                    </button>
+                </form>
+            </div>
+            
+            <div class="results-panel">
+                <div class="panel-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <h3>Investment Projection</h3>
+                </div>
+                
+                {% if results %}
+                    <div class="results-box">
+                        <h4>Asset Allocation</h4>
+                        <div class="chart-container">
+                            <canvas id="allocation-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="results-box">
+                        <h4>Recommended Stocks</h4>
+                        {% for stock in results.recommended_stocks %}
+                        <div class="stock-item">
+                            <div>
+                                <strong>{{ stock.symbol }}</strong> - {{ stock.name }}
+                            </div>
+                            <div>
+                                ₹{{ results.stock_allocation[stock.symbol] }} ({{ stock.projected_return }}%)
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="results-box">
+                        <h4>Other Investments</h4>
+                        {% for type, amount in results.other_investments.items() %}
+                        <div class="stock-item">
+                            <div>{{ type }}</div>
+                            <div>₹{{ amount }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="results-box">
+                        <h4>Investment Projection</h4>
+                        <p>With an expected average return of {{ results.expected_return }}% annually:</p>
+                        <div class="projection-highlight">
+                            ₹{{ "{:,.2f}".format(results.projected_value) }}
+                        </div>
+                        <p style="text-align: center;">Projected value after {{ results.years }} years</p>
+                    </div>
+                {% else %}
+                    <div class="results-box" style="text-align: center; padding: 40px 20px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4ecdc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <h4 style="margin-top: 15px;">Enter Your Investment Details</h4>
+                        <p>Fill out the form to see personalized investment recommendations and projections</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Youth Wealth Advisory. All rights reserved.</p>
+            <p>Powered by real-time market data and advanced financial algorithms.</p>
+        </div>
+    </div>
+    
+    {% if results %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Asset Allocation Chart
+            const allocationCtx = document.getElementById('allocation-chart').getContext('2d');
+            
+            const allocation = {{ results.allocation|tojson }};
+            const labels = Object.keys(allocation).map(key => 
+                key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ')
+            );
+            const data = Object.values(allocation);
+            
+            new Chart(allocationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            '#4ecdc4',  // Stocks
+                            '#ff6b6b',  // Bonds
+                            '#ffe66d',  // Fixed Deposits
+                            '#7971ea'   // Gold
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: 'white'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${percentage}% (₹${Math.round(percentage * {{ results.investment_amount }} / 100)})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

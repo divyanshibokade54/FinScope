@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Recommendations - Youth Wealth Advisory{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container recommendations-page">
+    <h2 class="page-header">Your Personalized Stock Recommendations</h2>
+    
+    <!-- Profile Summary Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Your Profile Summary</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-wallet text-primary me-2"></i>
+                        <div>
+                            <small class="text-muted d-block">Budget</small>
+                            <strong>{{ session.financial_profile.budget }}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-chart-line text-primary me-2"></i>
+                        <div>
+                            <small class="text-muted d-block">Risk Appetite</small>
+                            <strong>{{ session.financial_profile.risk_appetite }}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-hourglass-half text-primary me-2"></i>
+                        <div>
+                            <small class="text-muted d-block">Time Horizon</small>
+                            <strong>{{ session.financial_profile.time_horizon }}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-tags text-primary me-2"></i>
+                        <div>
+                            <small class="text-muted d-block">Focus Sectors</small>
+                            <strong>{{ session.preferences.sector_focus|join(', ') }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 text-end">
+                <a href="{{ url_for('profile') }}" class="btn btn-sm btn-outline-primary">Update Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Strategy Card -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Recommended Investment Strategy</h5>
+                    <p class="card-text">Based on your <strong>{{ session.financial_profile.risk_appetite }}</strong> risk profile and <strong>{{ session.financial_profile.time_horizon }}</strong>-term horizon, we recommend the following strategy:</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>{{ recommended_stocks.investment_strategy }}</strong>
+                    </div>
+                    
+                    <p class="card-text">This recommendation considers your selected stock types ({{ session.financial_profile.stock_type|join(', ') }}) and sector preferences.</p>
+                    
+                    <h6 class="mt-4">Key Principles for Your Investment Strategy:</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Start with a diversified portfolio across your preferred sectors
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Consider your time horizon when making investment decisions
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Match your stock selection to your risk appetite level
+                        </li>
+                        <li class="list-group-item bg-transparent">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Regularly review and rebalance your portfolio
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Recommended Budget Allocation</h5>
+                    <p class="card-text small">This chart shows the suggested allocation of your {{ session.financial_profile.budget }} budget across recommended stocks.</p>
+                    
+                    <div class="allocation-chart-container">
+                        <canvas id="allocation-chart" data-allocation='{{ recommended_stocks.budget_allocation|tojson }}'></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Filters -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-3">
+                    <label for="stock-type-filter" class="form-label">Stock Type</label>
+                    <select class="form-select" id="stock-type-filter">
+                        <option value="all" selected>All Types</option>
+                        {% for type in session.financial_profile.stock_type %}
+                        <option value="{{ type }}">{{ type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="sector-filter" class="form-label">Sector</label>
+                    <select class="form-select" id="sector-filter">
+                        <option value="all" selected>All Sectors</option>
+                        {% for sector in session.preferences.sector_focus %}
+                        <option value="{{ sector }}">{{ sector }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="sort-by" class="form-label">Sort By</label>
+                    <select class="form-select" id="sort-by">
+                        <option value="default" selected>Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="performance-desc">Performance: Best First</option>
+                        <option value="performance-asc">Performance: Worst First</option>
+                        <option value="alphabetical">Alphabetical</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end justify-content-end">
+                    <div class="text-end">
+                        <a href="{{ url_for('recommendations') }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-sync-alt me-1"></i> Reset Filters
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Recommendations -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 stock-cards-container mb-5">
+        {% for stock in recommended_stocks.stocks %}
+        <div class="col">
+            <div class="card h-100 stock-card shadow-sm {% if stock.performance > 0 %}positive{% elif stock.performance < 0 %}negative{% else %}neutral{% endif %}" 
+                 data-symbol="{{ stock.symbol }}"
+                 data-price="{{ stock.current_price }}"
+                 data-performance="{{ stock.performance }}"
+                 data-name="{{ stock.name }}"
+                 data-sector="{{ stock.sector|default('Tech') }}"
+                 data-stock-type="{{ stock.stock_type|default('Large Cap') }}">
+                <div class="card-header bg-dark bg-opacity-25 d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">{{ stock.symbol }}</h5>
+                    <span class="badge badge-stock-type">
+                        {{ stock.stock_type|default('Large Cap') }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">{{ stock.name }}</h6>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="stock-price fs-5 fw-bold">₹{{ stock.current_price }}</span>
+                        </div>
+                        <div>
+                            <span class="stock-change fw-bold {% if stock.performance >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                {{ '+' if stock.performance >= 0 }}{{ stock.performance }}%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stock-chart-container mb-3" id="chart-{{ stock.symbol }}"></div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge badge-sector">{{ stock.sector|default('Tech') }}</span>
+                        <span class="text-muted small">Allocation: {{ recommended_stocks.budget_allocation[stock.symbol]|default('N/A') }}</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="fetchStockData('{{ stock.symbol }}', 'detailed-chart-container')" data-bs-toggle="modal" data-bs-target="#stockDetailModal">
+                            <i class="fas fa-chart-line me-1"></i> Detailed Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Market Sentiment Section if enabled -->
+    {% if session.market_awareness.sentiment_ai %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">
+                <i class="fas fa-brain me-2"></i> Market Sentiment Analysis
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="card-text">Our AI analyzes market news and sentiment to provide additional context for your investment decisions.</p>
+                    <div id="market-sentiment-container" class="mt-3">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading market sentiment data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Economic Calendar if enabled -->
+    {% if session.market_awareness.global_events %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark bg-opacity-25">
+            <h5 class="mb-0">
+                <i class="fas fa-calendar-alt me-2"></i> Upcoming Economic Events
+            </h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Stay informed about important economic events that may impact your investments.</p>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Event</th>
+                            <th>Impact</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in economic_events if economic_events is defined %}
+                        <tr>
+                            <td>{{ event.date }}</td>
+                            <td>{{ event.title }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'danger' if event.impact == 'high' else 'warning' if event.impact == 'medium' else 'info' }}">
+                                    {{ event.impact }}
+                                </span>
+                            </td>
+                            <td>{{ event.description }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">Economic events data is loading or not available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Stock Detail Modal -->
+    <div class="modal fade" id="stockDetailModal" tabindex="-1" aria-labelledby="stockDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="stockDetailModalLabel">Stock Analysis</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="detailed-chart-container" style="height: 400px;">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading detailed stock data...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

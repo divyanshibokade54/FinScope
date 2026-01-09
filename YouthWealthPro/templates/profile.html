@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Your Financial Profile - Youth Wealth Advisory{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-10">
+            <h2 class="page-header">Create Your Financial Profile</h2>
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Why We Need Your Profile</h5>
+                            <p>Your financial profile helps us provide personalized investment recommendations and educational content tailored to your needs and goals.</p>
+                            <p>We'll use your input to suggest stocks that match your risk tolerance, time horizon, and sector preferences.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1633201876516-c76019627752" alt="Young investor planning" class="img-fluid rounded">
+                        </div>
+                    </div>
+
+                    <form id="financial-profile-form" method="POST" action="{{ url_for('profile') }}" class="needs-validation" novalidate>
+                        <div class="row g-4">
+                            <!-- Financial Profile Section -->
+                            <div class="col-12">
+                                <h4 class="mb-3">Financial Profile</h4>
+                                <div class="card bg-dark bg-opacity-10 mb-4">
+                                    <div class="card-body">
+                                        <!-- Budget Range -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Investment Budget</label>
+                                            <div class="d-flex flex-wrap gap-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="budget" id="budget1" value="₹10k" required checked>
+                                                    <label class="form-check-label" for="budget1">₹10,000</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="budget" id="budget2" value="₹50k" required>
+                                                    <label class="form-check-label" for="budget2">₹50,000</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="budget" id="budget3" value="₹1L+" required>
+                                                    <label class="form-check-label" for="budget3">₹1 Lakh+</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Risk Appetite -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Risk Appetite</label>
+                                            <div class="d-flex flex-wrap gap-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="risk_appetite" id="risk1" value="Low" required>
+                                                    <label class="form-check-label" for="risk1">Low</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="risk_appetite" id="risk2" value="Medium" required checked>
+                                                    <label class="form-check-label" for="risk2">Medium</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="risk_appetite" id="risk3" value="High" required>
+                                                    <label class="form-check-label" for="risk3">High</label>
+                                                </div>
+                                            </div>
+                                            <div class="mt-3">
+                                                <div class="risk-indicator position-relative mb-2">
+                                                    <div class="risk-indicator-marker" style="left: 50%" id="risk-indicator-marker"></div>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span class="text-success">Conservative</span>
+                                                    <span class="text-warning">Balanced</span>
+                                                    <span class="text-danger">Aggressive</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Time Horizon -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Investment Time Horizon</label>
+                                            <div class="d-flex flex-wrap gap-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="time_horizon" id="time1" value="Short" required>
+                                                    <label class="form-check-label" for="time1">Short-term (< 1 year)</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="time_horizon" id="time2" value="Medium" required checked>
+                                                    <label class="form-check-label" for="time2">Medium-term (1-3 years)</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="time_horizon" id="time3" value="Long" required>
+                                                    <label class="form-check-label" for="time3">Long-term (3+ years)</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Stock Types -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Preferred Stock Types</label>
+                                            <div class="row g-2">
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="stock_type" id="stock1" value="Large Cap" checked>
+                                                        <label class="form-check-label" for="stock1">Large Cap</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="stock_type" id="stock2" value="Mid Cap">
+                                                        <label class="form-check-label" for="stock2">Mid Cap</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="stock_type" id="stock3" value="Small Cap">
+                                                        <label class="form-check-label" for="stock3">Small Cap</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="stock_type" id="stock4" value="Penny Stocks">
+                                                        <label class="form-check-label" for="stock4">Penny Stocks</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preferences Section -->
+                            <div class="col-12">
+                                <h4 class="mb-3">Sector Preferences</h4>
+                                <div class="card bg-dark bg-opacity-10 mb-4">
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="select-all-sectors">
+                                                <label class="form-check-label" for="select-all-sectors">
+                                                    <strong>Select All Sectors</strong>
+                                                </label>
+                                            </div>
+                                            
+                                            <div class="row g-2">
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector1" value="Tech" checked>
+                                                        <label class="form-check-label" for="sector1">Technology</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector2" value="Pharma">
+                                                        <label class="form-check-label" for="sector2">Pharmaceuticals</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector3" value="Energy">
+                                                        <label class="form-check-label" for="sector3">Energy</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector4" value="Finance">
+                                                        <label class="form-check-label" for="sector4">Finance</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector5" value="Consumer">
+                                                        <label class="form-check-label" for="sector5">Consumer Goods</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector6" value="Industrial">
+                                                        <label class="form-check-label" for="sector6">Industrial</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector7" value="Telecom">
+                                                        <label class="form-check-label" for="sector7">Telecom</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-3">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input sector-checkbox" type="checkbox" name="sector_focus" id="sector8" value="Utilities">
+                                                        <label class="form-check-label" for="sector8">Utilities</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Learning Style Section -->
+                            <div class="col-12">
+                                <h4 class="mb-3">Learning Style</h4>
+                                <div class="card bg-dark bg-opacity-10 mb-4">
+                                    <div class="card-body">
+                                        <!-- Knowledge Level -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Current Knowledge Level</label>
+                                            <div class="d-flex flex-wrap gap-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="knowledge_level" id="knowledge1" value="Beginner" required checked>
+                                                    <label class="form-check-label" for="knowledge1">Beginner</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="knowledge_level" id="knowledge2" value="Intermediate" required>
+                                                    <label class="form-check-label" for="knowledge2">Intermediate</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="knowledge_level" id="knowledge3" value="Expert" required>
+                                                    <label class="form-check-label" for="knowledge3">Expert</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Preferred Learning Mode -->
+                                        <div class="mb-4">
+                                            <label class="form-label">Preferred Learning Mode</label>
+                                            <div class="row g-2">
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="mode" id="mode1" value="Articles" checked>
+                                                        <label class="form-check-label" for="mode1">Articles</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="mode" id="mode2" value="Videos">
+                                                        <label class="form-check-label" for="mode2">Videos</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="mode" id="mode3" value="Quizzes">
+                                                        <label class="form-check-label" for="mode3">Quizzes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Topics of Interest -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Topics of Interest</label>
+                                            <div class="row g-2">
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic1" value="Technical Analysis" checked>
+                                                        <label class="form-check-label" for="topic1">Technical Analysis</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic2" value="Fundamental Analysis">
+                                                        <label class="form-check-label" for="topic2">Fundamental Analysis</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic3" value="Trading Psychology">
+                                                        <label class="form-check-label" for="topic3">Trading Psychology</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic4" value="Risk Management">
+                                                        <label class="form-check-label" for="topic4">Risk Management</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic5" value="Portfolio Management">
+                                                        <label class="form-check-label" for="topic5">Portfolio Management</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" name="topics" id="topic6" value="Market Analysis">
+                                                        <label class="form-check-label" for="topic6">Market Analysis</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Market Awareness Settings -->
+                            <div class="col-12">
+                                <h4 class="mb-3">Market Awareness Settings</h4>
+                                <div class="card bg-dark bg-opacity-10 mb-4">
+                                    <div class="card-body">
+                                        <div class="mb-3 form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="sentiment_ai" name="sentiment_ai" checked>
+                                            <label class="form-check-label" for="sentiment_ai">Enable Market Sentiment AI</label>
+                                        </div>
+                                        <p class="text-muted small mb-4">Uses AI to analyze market news and sentiment for improved recommendations.</p>
+
+                                        <div class="mb-3 form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="global_events" name="global_events" checked>
+                                            <label class="form-check-label" for="global_events">Track Global Economic Events</label>
+                                        </div>
+                                        <p class="text-muted small">Stay informed about major economic events that could impact your investments.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">Create My Profile</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Risk appetite indicator update
+        const riskInputs = document.querySelectorAll('input[name="risk_appetite"]');
+        const riskMarker = document.getElementById('risk-indicator-marker');
+        
+        function updateRiskMarker() {
+            const selectedRisk = document.querySelector('input[name="risk_appetite"]:checked').value;
+            let position;
+            
+            if (selectedRisk === 'Low') {
+                position = '15%';
+            } else if (selectedRisk === 'Medium') {
+                position = '50%';
+            } else {
+                position = '85%';
+            }
+            
+            riskMarker.style.left = position;
+        }
+        
+        // Initialize position
+        updateRiskMarker();
+        
+        // Update on change
+        riskInputs.forEach(input => {
+            input.addEventListener('change', updateRiskMarker);
+        });
+    });
+</script>
+{% endblock %}

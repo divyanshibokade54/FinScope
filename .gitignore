@@ -23,15 +23,22 @@ Thumbs.db
 # Database
 *.db
 *.sqlite3
-instance/
 
 # Logs
 *.log
 
 # Cache
-cache/
 *.cache
 
 # Replit
 .replit
+replit.nix
 .upm/
+uv.lock
+
+# Git submodules (nested repos)
+StockSagePredictor/.git/
+YouthWealthPro/.git/
+
+# Generated files
+generated-icon.png

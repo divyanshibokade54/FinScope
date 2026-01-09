@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Youth Wealth Advisory - Start Your Investment Journey{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">Smart Investment Starts Young</h1>
+        <p class="lead mb-4">Personalized stock recommendations, educational content, and portfolio guidance designed for young investors.</p>
+        <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">Get Started</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Features Section -->
+    <section class="my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-pie fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title h5">Personalized Recommendations</h3>
+                        <p class="card-text">Get stock recommendations tailored to your financial profile, risk appetite, and investment goals.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title h5">Educational Content</h3>
+                        <p class="card-text">Access learning resources tailored to your knowledge level and preferred learning style.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title h5">Risk Management</h3>
+                        <p class="card-text">Learn how to protect your investments with tailored risk management strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="my-5">
+        <h2 class="text-center mb-4">How It Works</h2>
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1533928298208-27ff66555d8d" alt="Investment process" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-md-6">
+                <div class="steps">
+                    <div class="d-flex mb-3">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; flex-shrink: 0;">1</div>
+                        <div class="ms-3">
+                            <h5>Create Your Financial Profile</h5>
+                            <p>Tell us about your budget, risk appetite, and investment time horizon.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; flex-shrink: 0;">2</div>
+                        <div class="ms-3">
+                            <h5>Get Personalized Recommendations</h5>
+                            <p>Receive stock suggestions tailored to your profile and preferences.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; flex-shrink: 0;">3</div>
+                        <div class="ms-3">
+                            <h5>Learn as You Invest</h5>
+                            <p>Follow your customized learning path to build your investment knowledge.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; flex-shrink: 0;">4</div>
+                        <div class="ms-3">
+                            <h5>Implement Strategies</h5>
+                            <p>Use our portfolio and risk management guidance to optimize your investments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="my-5">
+        <h2 class="text-center mb-4">What Young Investors Say</h2>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center p-5">
+                            <img src="https://images.unsplash.com/photo-1514400416687-d9baaa5bf8bb" alt="Young investor" class="rounded-circle mb-3" width="100" height="100" style="object-fit: cover;">
+                            <p class="lead mb-4">"As a beginner investor, I was overwhelmed with options. This platform made it easy to understand where to start and how to grow my portfolio based on my goals."</p>
+                            <h5 class="mb-0">Rohit S.</h5>
+                            <small class="text-muted">College Student</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center p-5">
+                            <img src="https://images.unsplash.com/photo-1601233749202-95d04d5b3c00" alt="Young investor" class="rounded-circle mb-3" width="100" height="100" style="object-fit: cover;">
+                            <p class="lead mb-4">"The learning resources are excellent! I've gone from knowing nothing about stocks to making confident investment decisions in just a few months."</p>
+                            <h5 class="mb-0">Priya K.</h5>
+                            <small class="text-muted">Young Professional</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="card border-0 shadow">
+                        <div class="card-body text-center p-5">
+                            <img src="https://images.unsplash.com/photo-1523730873698-df2f6951618b" alt="Young investor" class="rounded-circle mb-3" width="100" height="100" style="object-fit: cover;">
+                            <p class="lead mb-4">"The risk management tips have been invaluable. I've been able to protect my investments during market volatility while still achieving good returns."</p>
+                            <h5 class="mb-0">Arjun M.</h5>
+                            <small class="text-muted">Entrepreneur</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Investment Insights -->
+    <section class="my-5">
+        <h2 class="text-center mb-4">Featured Investment Insights</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40" alt="Financial education" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Getting Started with ₹10,000</h5>
+                        <p class="card-text">Learn how to make the most of a small initial investment and grow your portfolio over time.</p>
+                        <a href="{{ url_for('learning') }}" class="btn btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a" alt="Financial education" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Understanding Market Risks</h5>
+                        <p class="card-text">Discover the different types of market risks and how to protect your investments.</p>
+                        <a href="{{ url_for('risk_management') }}" class="btn btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1459257831348-f0cdd359235f" alt="Financial education" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Building a Balanced Portfolio</h5>
+                        <p class="card-text">Tips for creating a diversified portfolio that aligns with your financial goals.</p>
+                        <a href="{{ url_for('portfolio') }}" class="btn btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="my-5 text-center">
+        <div class="p-5 bg-dark rounded shadow">
+            <h2 class="mb-3">Ready to Start Your Investment Journey?</h2>
+            <p class="lead mb-4">Create your financial profile and get personalized recommendations today.</p>
+            <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">Get Started Now</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
