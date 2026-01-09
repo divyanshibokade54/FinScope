@@ -42,3 +42,7 @@ YouthWealthPro/.git/
 
 # Generated files
 generated-icon.png
+
+# Large video files (v1 and v3 are too big for GitHub)
+v1.mp4
+v3.mp4
